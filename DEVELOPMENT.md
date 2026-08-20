@@ -58,6 +58,27 @@ corepack enable
 pnpm install
 ```
 
+### Setting up secret scanning
+
+Every commit in this repository is scanned for secrets. The scan runs
+[gitleaks](https://github.com/gitleaks/gitleaks), configured in
+[`.pre-commit-config.yaml`](./.pre-commit-config.yaml).
+
+Install the `pre-commit` binary once per machine:
+
+```bash
+brew install pre-commit    # or: pip install pre-commit
+```
+
+Do **not** run `pre-commit install` in this repository. `husky` owns the git
+hooks directory here, so that command refuses to run. `.husky/pre-commit`
+calls `pre-commit` directly instead, and the `pnpm install` above runs
+`husky install`, which activates it.
+
+Any commit that contains a secret is rejected before it leaves your machine. A
+`gitleaks` job in CI repeats the scan on every pull request, so
+`git commit --no-verify` does not get a secret past review.
+
 ### Making changes
 
 ```bash

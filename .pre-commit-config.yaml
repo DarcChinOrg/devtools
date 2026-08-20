@@ -1,0 +1,21 @@
+# Secret scanning on every commit.
+#
+# Gitleaks inspects each staged change and rejects the commit when it finds a
+# secret. The check runs on your machine, before anything reaches GitHub.
+#
+# ONE-TIME SETUP. RUN THIS IN EVERY CLONE:
+#
+#     brew install pre-commit      # or: pip install pre-commit
+#
+# This repository uses husky, which owns the git hooks directory
+# (`core.hooksPath=.husky`). `pre-commit install` therefore refuses to run
+# here, and you must not run it. `.husky/pre-commit` calls the `pre-commit`
+# binary directly, so installing the binary is the only step you need.
+# `pnpm install` runs `husky install`, which activates `.husky/pre-commit`.
+#
+# Docs: https://pre-commit.com | https://github.com/gitleaks/gitleaks
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

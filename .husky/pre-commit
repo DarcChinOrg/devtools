@@ -1,4 +1,20 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
+# Secret scanning. See .pre-commit-config.yaml for the hook definition.
+#
+# husky owns core.hooksPath in this repository, so `pre-commit install`
+# cannot run here. This block calls pre-commit directly instead.
+if ! command -v pre-commit >/dev/null 2>&1; then
+  echo ""
+  echo "pre-commit is not installed."
+  echo "This repository needs it to scan your commits for secrets."
+  echo ""
+  echo "    brew install pre-commit    # or: pip install pre-commit"
+  echo ""
+  exit 1
+fi
+
+pre-commit run gitleaks --hook-stage pre-commit || exit 1
+
 pnpm lint-staged
